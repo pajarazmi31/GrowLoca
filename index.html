@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrowLoca — Digital Growth Agency | Solusi Digitalisasi UMKM</title>
+    <meta name="description" content="GrowLoca hadir membantu UMKM bertransformasi ke dunia digital melalui pembuatan Landing Page Website, Jasa Kelola Media Sosial, dan Konten Kreatif.">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfigurasi Tailwind Custom Colors & Typography -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#f2fbf7',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#134e4a',
+                        },
+                        softsky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        slateink: {
+                            950: '#0b131e',
+                            900: '#0f172a',
+                            800: '#1e293b',
+                            600: '#475569',
+                            500: '#64748b',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(14, 165, 233, 0.08)',
+                        'card': '0 22px 55px -15px rgba(15, 23, 42, 0.10)',
+                        'glass': '0 25px 50px -12px rgba(2, 132, 199, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #ffffff;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Navbar */
+        .nav-glass {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(224, 242, 254, 0.8);
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.03);
+        }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-100 { transition-delay: 100ms; }
+        .reveal-delay-200 { transition-delay: 200ms; }
+        .reveal-delay-300 { transition-delay: 300ms; }
+
+        /* 3D Perspective & Layered Card Effects */
+        .perspective-stage {
+            perspective: 1200px;
+        }
+        .tilt-card-wrapper {
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease-out;
+        }
+
+        /* Soft Blue-Green Gradient Text */
+        .text-gradient-agency {
+            background: linear-gradient(135deg, #0284c7 0%, #38bdf8 45%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Hero Soft Ambient Mesh */
+        .hero-ambient {
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 88% 22%, rgba(56, 189, 248, 0.16) 0px, transparent 52%),
+                radial-gradient(at 72% 65%, rgba(52, 211, 153, 0.14) 0px, transparent 50%),
+                radial-gradient(at 12% 18%, rgba(224, 242, 254, 0.55) 0px, transparent 48%);
+        }
+
+        /* Layered Glass Card Gradient (Reference Style) */
+        .glass-panel-primary {
+            background: linear-gradient(145deg, rgba(2, 132, 199, 0.92) 0%, rgba(56, 189, 248, 0.85) 52%, rgba(16, 185, 129, 0.88) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .glass-panel-back {
+            background: linear-gradient(145deg, rgba(224, 242, 254, 0.85) 0%, rgba(220, 252, 231, 0.85) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        /* Subtle Floating Animation */
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float-gentle {
+            animation: floatGentle 5.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-softsky-100 selection:text-slateink-900">
+
+    <!-- ==========================================
+         1. TOP NAVIGATION BAR (CENTERED LINKS + DARK PILL CTA)
+    =========================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 bg-white/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between">
+                
+                <!-- Brand Logo Left -->
+                <a href="#beranda" class="flex items-center gap-2.5 group focus:outline-none">
+                        <img src="logo.png" alt="" class="w-10">
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+                            <span class="text-softsky-800">Grow</span><span class="text-sage-600">Loca</span>
+                        </span>
+                        <span class="text-[9px] font-bold tracking-[0.18em] text-slateink-500 uppercase mt-0.5">
+                            Digital Growth Agency
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Centered Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 text-[13px] font-semibold text-slateink-600">
+                    <a href="#beranda" class="text-slateink-900 font-bold border-b-2 border-softsky-500 pb-0.5 transition-colors">Beranda</a>
+                    <a href="#tentang" class="hover:text-slateink-900 transition-colors">Tentang</a>
+                    <a href="#layanan" class="hover:text-slateink-900 transition-colors">Layanan</a>
+                    <a href="#portofolio" class="hover:text-slateink-900 transition-colors">Portofolio</a>
+                    <a href="#visi-misi" class="hover:text-slateink-900 transition-colors">Visi &amp; Misi</a>
+                    <a href="#kontak" class="hover:text-slateink-900 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Right Dark Rounded Pill CTA -->
+                <div class="hidden lg:flex items-center">
+                    <a href="https://wa.me/6288973469020?text=Halo%20GrowLoca%2C%20saya%20ingin%20konsultasi%20digitalisasi%20untuk%20usaha%20UMKM%20saya."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slateink-900 hover:bg-sage-900 text-white text-xs font-bold tracking-wide shadow-sm hover:shadow-md transition-all duration-300 group">
+                        <span>Konsultasi</span>
+                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu" class="lg:hidden p-2.5 rounded-xl bg-softsky-50/80 border border-softsky-100 text-slateink-900 hover:bg-softsky-100 transition-colors">
+                    <i data-lucide="menu" id="menu-icon-open" class="w-5 h-5"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-5 h-5 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-xl border border-softsky-100 shadow-xl mt-3 mx-4 rounded-2xl overflow-hidden">
+            <div class="px-5 py-5 space-y-2">
+                <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-bold text-slateink-900 bg-softsky-50/70">Beranda</a>
+                <a href="#tentang" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slateink-600 hover:bg-softsky-50">Tentang</a>
+                <a href="#layanan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slateink-600 hover:bg-softsky-50">Layanan</a>
+                <a href="#portofolio" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slateink-600 hover:bg-softsky-50">Portofolio</a>
+                <a href="#visi-misi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slateink-600 hover:bg-softsky-50">Visi &amp; Misi</a>
+                <a href="#kontak" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold text-slateink-600 hover:bg-softsky-50">Kontak</a>
+                <div class="pt-3 border-t border-slate-100">
+                    <a href="https://wa.me/6288973469020?text=Halo%20GrowLoca%2C%20saya%20ingin%20konsultasi%20digitalisasi%20UMKM."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-full bg-slateink-900 text-white text-sm font-bold">
+                        <span>Konsultasi Sekarang</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. HERO SECTION (ASYMMETRIC SPLIT + 3D LAYERED GLASS CARDS + 4 METRICS)
+    =========================================== -->
+    <section id="beranda" class="relative pt-28 pb-20 lg:pt-36 lg:pb-24 hero-ambient overflow-hidden border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Typography, Dual Pills, 4-Column Stats -->
+                <div class="lg:col-span-6 text-left">
+
+                    <h1 class="reveal reveal-delay-100 text-4xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slateink-900 leading-[1.12] tracking-tight mb-5">
+                        Solusi Digitalisasi UMKM
+                        <span class="text-gradient-agency block mt-1">
+                            Yang Bikin Naik Kelas
+                        </span>
+                    </h1>
+
+                    <p class="reveal reveal-delay-200 text-sm sm:text-base text-slateink-600 leading-relaxed max-w-lg mb-8">
+                        GrowLoca memadukan kreativitas, strategi digital, dan teknologi modern untuk membantu UMKM tampil profesional melalui Landing Page Website, Kelola Media Sosial, serta Konten Kreatif.
+                    </p>
+
+                    <!-- Dual Side-by-Side Pill Buttons -->
+                    <div class="reveal reveal-delay-200 flex flex-wrap items-center gap-3.5 mb-12">
+                        <a href="#layanan"
+                           class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-slateink-900 hover:bg-sage-900 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition-all duration-300 group">
+                            <span>Lihat Layanan</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+
+                        <a href="#tentang"
+                           class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white hover:bg-softsky-50 text-slateink-900 border border-slate-200 text-xs sm:text-sm font-bold shadow-2xs transition-all duration-300">
+                            <span>Tentang Kami</span>
+                            <span class="w-5 h-5 rounded-full bg-softsky-100 text-softsky-700 flex items-center justify-center">
+                                <i data-lucide="play" class="w-2.5 h-2.5 fill-current ml-0.5"></i>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- 4-Column Horizontal Stats Row (Reference Bottom Left) -->
+                    <div class="reveal reveal-delay-300 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-slate-200/70">
+                        <div>
+                            <p class="text-2xl sm:text-[1.7rem] font-extrabold text-slateink-900 tracking-tight">100%</p>
+                            <p class="text-[11px] font-medium text-slateink-500 mt-0.5">Fokus UMKM</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-[1.7rem] font-extrabold text-slateink-900 tracking-tight">3+</p>
+                            <p class="text-[11px] font-medium text-slateink-500 mt-0.5">Layanan Terpadu</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-[1.7rem] font-extrabold text-slateink-900 tracking-tight">24/7</p>
+                            <p class="text-[11px] font-medium text-slateink-500 mt-0.5">Dukungan Digital</p>
+                        </div>
+                        <div>
+                            <p class="text-2xl sm:text-[1.7rem] font-extrabold text-slateink-900 tracking-tight">100%</p>
+                            <p class="text-[11px] font-medium text-slateink-500 mt-0.5">Desain Kustom</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Layered 3D Translucent Glass Cards (Reference Composition) -->
+                <div class="lg:col-span-6 perspective-stage flex justify-center lg:justify-end">
+                    <div id="hero-3d-stage" class="reveal reveal-delay-200 tilt-card-wrapper relative w-full max-w-[500px] pt-4 pb-10 px-2 sm:px-4">
+                        
+                        <!-- Soft Ambient Aura Behind Cards -->
+                        <div class="absolute -inset-4 bg-gradient-to-tr from-softsky-200/55 via-sage-200/45 to-softsky-100/60 rounded-[2.5rem] blur-2xl pointer-events-none"></div>
+
+                        <!-- Stacked Back Card Layer 2 (Furthest Right) -->
+                        <div class="hidden sm:block absolute top-10 right-2 w-[78%] h-[300px] rounded-3xl glass-panel-back transform rotate-3 translate-x-3 shadow-soft pointer-events-none"></div>
+
+                        <!-- Stacked Back Card Layer 1 (Middle) -->
+                        <div class="hidden sm:block absolute top-7 right-5 w-[82%] h-[310px] rounded-3xl bg-white/75 backdrop-blur-md border border-softsky-200/80 transform rotate-1 translate-x-1 shadow-soft pointer-events-none"></div>
+
+                        <!-- Primary Front Translucent Glass Card (Soft Sky-Blue to Sage-Green Gradient) -->
+                        <div class="relative z-10 w-full sm:w-[88%] rounded-3xl glass-panel-primary p-7 sm:p-9 text-white shadow-glass overflow-hidden">
+                            <!-- Subtle Decorative Light Flare -->
+                            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-white/25 blur-xl pointer-events-none"></div>
+                            <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-slateink-900/20 to-transparent pointer-events-none"></div>
+
+                            <!-- Mini Growth Bar Accent -->
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold tracking-wider uppercase border border-white/30">
+                                    GrowLoca Ecosystem
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-white/90"></span>
+                                    <span class="w-2 h-2 rounded-full bg-sage-200"></span>
+                                    <span class="w-2 h-2 rounded-full bg-softsky-200"></span>
+                                </div>
+                            </div>
+
+                            <h2 class="text-2xl sm:text-[1.85rem] font-extrabold leading-[1.2] tracking-tight mb-4 max-w-[260px]">
+                                Digitalisasi UMKM Yang Mendorong Pertumbuhan
+                            </h2>
+
+                            <p class="text-xs sm:text-sm text-white/90 leading-relaxed max-w-[260px] mb-7">
+                                Tingkatkan jangkauan promosi &amp; kepercayaan pelanggan melalui kehadiran digital terpadu.
+                            </p>
+
+                            <!-- Interactive Play / Preview Button -->
+                            <div class="flex items-center gap-3.5">
+                                <button type="button" onclick="openServiceModal('website')"
+                                        aria-label="Lihat Preview Solusi GrowLoca"
+                                        class="w-12 h-12 rounded-full bg-white text-softsky-700 hover:scale-105 active:scale-95 transition-transform shadow-lg flex items-center justify-center">
+                                    <i data-lucide="play" class="w-5 h-5 fill-current ml-0.5"></i>
+                                </button>
+                                <div class="text-xs">
+                                    <p class="font-bold text-white">Lihat Simulasi Solusi</p>
+                                    <p class="text-white/80 text-[11px]">Website • Medsos • Konten</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Overlapping Dark-Teal/Slate Floating Badge Card (Bottom-Right Reference Style) -->
+                        <div class="relative sm:absolute z-20 mt-4 sm:mt-0 sm:bottom-2 sm:right-0 w-full sm:w-[235px] rounded-2xl bg-slateink-900/95 backdrop-blur-xl border border-slate-700/80 p-5 text-white shadow-2xl animate-float-gentle">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-lg font-extrabold text-softsky-300">01</span>
+                                <span class="w-7 h-7 rounded-lg bg-sage-500/20 border border-sage-400/30 text-sage-300 flex items-center justify-center">
+                                    <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                            <h3 class="text-sm font-bold text-white mb-1">Strategi</h3>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Riset Audiens &amp; Identitas Digital UMKM Terarah
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. BENTO GRID SHOWCASE: LAYANAN & KARYA UNGGULAN
+         (Matching the Middle Section of the Reference)
+    =========================================== -->
+    <section id="layanan" class="py-20 lg:py-28 bg-slate-50/60 relative">
+        <div id="portofolio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- TOP ROW OF BENTO GRID: Left Intro + 3 Vertical Showcase Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
+                
+                <!-- Left Intro Block (Col 1-4) -->
+                <div class="lg:col-span-4 flex flex-col justify-between py-2 pr-2 reveal">
+                    <div>
+                        <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em] text-softsky-600 mb-3">
+                            LAYANAN &amp; KARYA UNGGULAN
+                        </span>
+                        <h2 class="text-3xl sm:text-[2.15rem] font-extrabold text-slateink-900 leading-[1.18] tracking-tight mb-4">
+                            Membangun Produk Digital &amp; Brand Yang Dicintai Pelanggan
+                        </h2>
+                        <p class="text-sm text-slateink-600 leading-relaxed mb-7">
+                            Kami bermitra dengan pelaku UMKM untuk menghadirkan solusi digital berdampak nyata yang memperluas pasar dan meningkatkan kepercayaan pembeli.
+                        </p>
+                        <a href="#simulasi"
+                           class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-slateink-900 hover:bg-sage-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-all duration-300 group">
+                            <span>Simulasi Paket</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+
+                    <div class="hidden lg:flex items-center gap-2 text-xs font-semibold text-slateink-500 pt-8">
+                        <span class="w-2 h-2 rounded-full bg-sage-500"></span>
+                        <span>Klik kartu untuk detail &amp; cakupan layanan</span>
+                    </div>
+                </div>
+
+                <!-- 3 Vertical Showcase Cards (Col 5-12) -->
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    
+                    <!-- Card 1: Soft Sky-Blue Gradient Card — Landing Page Website -->
+                    <div onclick="openServiceModal('website')" class="reveal group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-56 rounded-2xl bg-gradient-to-br from-softsky-500 via-softsky-400 to-sage-400 p-4 overflow-hidden flex flex-col justify-between">
+                            <div class="flex items-center justify-between text-white/90 text-[10px] font-bold">
+                                <span class="px-2 py-0.5 rounded bg-white/20 backdrop-blur-xs">growloca.id</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </div>
+                            <!-- Mini Mobile/Web Frame Mockup -->
+                            <div class="mt-2 bg-white rounded-xl p-3 shadow-lg transform rotate-2 group-hover:rotate-0 transition-transform duration-300">
+                                <div class="flex items-center gap-1.5 mb-2">
+                                    <span class="w-2 h-2 rounded-full bg-softsky-400"></span>
+                                    <span class="w-2 h-2 rounded-full bg-sage-400"></span>
+                                    <span class="w-10 h-1.5 rounded bg-slate-200"></span>
+                                </div>
+                                <p class="text-[11px] font-extrabold text-slateink-900 leading-tight mb-1">
+                                    Katalog &amp; Profil Usaha Modern
+                                </p>
+                                <p class="text-[9px] text-slateink-500 mb-2">
+                                    Terhubung langsung ke WhatsApp order.
+                                </p>
+                                <span class="inline-block px-2.5 py-1 rounded-full bg-softsky-600 text-white text-[9px] font-bold">
+                                    Pesan Sekarang
+                                </span>
+                            </div>
+                        </div>
+                        <div class="pt-4 px-1.5 pb-1">
+                            <h3 class="text-sm font-extrabold text-slateink-900 group-hover:text-softsky-700 transition-colors">
+                                Landing Page Website
+                            </h3>
+                            <p class="text-xs text-slateink-500 mt-0.5">
+                                Website Profesional &amp; Responsif untuk UMKM
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Deep Slate/Teal Dark Card — Jasa Kelola Media Sosial -->
+                    <div onclick="openServiceModal('sosmed')" class="reveal reveal-delay-100 group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-56 rounded-2xl bg-gradient-to-br from-slateink-950 via-slateink-900 to-sage-900 p-4 overflow-hidden flex flex-col justify-between text-white">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-softsky-300">
+                                <span class="flex items-center gap-1">
+                                    <i data-lucide="instagram" class="w-3 h-3"></i>
+                                    <span>@grow.loca</span>
+                                </span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-white/70"></i>
+                            </div>
+                            <!-- Mini Dashboard / Feed Preview -->
+                            <div class="my-auto py-2">
+                                <p class="text-sm font-extrabold leading-snug text-white mb-2">
+                                    Strategi Konten &amp; Optimasi Akun Bisnis
+                                </p>
+                                <div class="rounded-xl bg-white/10 border border-white/15 p-2.5 backdrop-blur-xs">
+                                    <div class="flex items-center justify-between text-[10px] text-sage-300 font-bold mb-1.5">
+                                        <span>Jangkauan Organik</span>
+                                        <span>+148%</span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                                        <div class="w-4/5 h-full rounded-full bg-gradient-to-r from-softsky-400 to-sage-400"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pt-4 px-1.5 pb-1">
+                            <h3 class="text-sm font-extrabold text-slateink-900 group-hover:text-sage-700 transition-colors">
+                                Jasa Kelola Media Sosial
+                            </h3>
+                            <p class="text-xs text-slateink-500 mt-0.5">
+                                Perencanaan Feed, Caption &amp; Riset Hashtag
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Soft Sage-Green/Mint Card — Konten Kreatif & Branding -->
+                    <div onclick="openServiceModal('kreatif')" class="reveal reveal-delay-200 group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                        <div class="relative h-56 rounded-2xl bg-gradient-to-br from-sage-50 via-softsky-50 to-sage-100 p-4 overflow-hidden flex flex-col justify-between border border-sage-200/60">
+                            <div class="flex items-center justify-between text-[10px] font-bold text-sage-800">
+                                <span>Visual &amp; Reels</span>
+                                <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
+                            </div>
+                            <!-- Creative Mockup Card -->
+                            <div class="bg-white/95 rounded-xl p-3.5 shadow-md border border-sage-100 group-hover:scale-[1.02] transition-transform">
+                                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-softsky-500 to-sage-500 text-white flex items-center justify-center mb-2">
+                                    <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                                </div>
+                                <p class="text-xs font-extrabold text-slateink-900 leading-tight">
+                                    Desain Grafis &amp; Video Promosi Kreatif
+                                </p>
+                                <p class="text-[10px] text-slateink-500 mt-1">
+                                    Poster promo, banner &amp; video pendek siap unggah.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="pt-4 px-1.5 pb-1">
+                            <h3 class="text-sm font-extrabold text-slateink-900 group-hover:text-softsky-700 transition-colors">
+                                Konten Kreatif &amp; Branding
+                            </h3>
+                            <p class="text-xs text-slateink-500 mt-0.5">
+                                Desain &amp; Video Promosi Informatif
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- BOTTOM ROW OF BENTO GRID: 4 Solution & Portfolio Concept Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- Bento Bottom 1: Katalog Digital UMKM -->
+                <div onclick="openServiceModal('website')" class="reveal group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="h-40 rounded-2xl bg-gradient-to-br from-slate-100 via-softsky-50 to-slate-200 p-4 flex items-center justify-between relative overflow-hidden">
+                        <div class="z-10 max-w-[130px]">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-softsky-700">E-Katalog</span>
+                            <p class="text-sm font-extrabold text-slateink-900 leading-snug mt-1">
+                                Tampilan Produk Praktis
+                            </p>
+                        </div>
+                        <div class="w-20 h-20 rounded-2xl bg-white shadow-md border border-softsky-100 flex items-center justify-center text-softsky-600 group-hover:scale-105 transition-transform">
+                            <i data-lucide="shopping-bag" class="w-9 h-9"></i>
+                        </div>
+                    </div>
+                    <div class="pt-3.5 px-1.5 pb-1">
+                        <h4 class="text-sm font-extrabold text-slateink-900">Katalog Digital UMKM</h4>
+                        <p class="text-xs text-slateink-500 mt-0.5">Akses Informasi Produk 24 Jam</p>
+                    </div>
+                </div>
+
+                <!-- Bento Bottom 2: Manajemen Feed Instagram & TikTok -->
+                <div onclick="openServiceModal('sosmed')" class="reveal reveal-delay-100 group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="h-40 rounded-2xl bg-gradient-to-br from-softsky-900 via-slateink-800 to-sage-800 p-4 flex flex-col justify-between text-white relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">IG &amp; TikTok</span>
+                            <i data-lucide="share-2" class="w-4 h-4 text-sage-300"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold leading-snug">
+                                Manajemen Feed &amp; Jadwal Konten
+                            </p>
+                            <p class="text-[11px] text-softsky-200 mt-0.5">Konsisten membangun audiens</p>
+                        </div>
+                    </div>
+                    <div class="pt-3.5 px-1.5 pb-1">
+                        <h4 class="text-sm font-extrabold text-slateink-900">Manajemen Media Sosial</h4>
+                        <p class="text-xs text-slateink-500 mt-0.5">Instagram @grow.loca &amp; TikTok</p>
+                    </div>
+                </div>
+
+                <!-- Bento Bottom 3: Video Reels & Promosi Kreatif -->
+                <div onclick="openServiceModal('kreatif')" class="reveal reveal-delay-200 group cursor-pointer rounded-3xl bg-white border border-slate-200/80 p-3.5 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300">
+                    <div class="h-40 rounded-2xl bg-gradient-to-br from-slateink-900 to-softsky-900 p-4 flex flex-col justify-between text-white relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-300">Video &amp; Desain</span>
+                            <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center">
+                                <i data-lucide="video" class="w-3.5 h-3.5 text-white"></i>
+                            </span>
+                        </div>
+                        <div>
+                            <p class="text-sm font-extrabold leading-snug">
+                                Konten Visual Informatif &amp; Menarik
+                            </p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Fleksibel sesuai kebutuhan usaha</p>
+                        </div>
+                    </div>
+                    <div class="pt-3.5 px-1.5 pb-1">
+                        <h4 class="text-sm font-extrabold text-slateink-900">Video Reels &amp; Promosi Kreatif</h4>
+                        <p class="text-xs text-slateink-500 mt-0.5">Desain Grafis &amp; Produksi Video</p>
+                    </div>
+                </div>
+
+                <!-- Bento Bottom 4: Circular Soft-Blue/Green Highlight Card (Reference Style) -->
+                <div onclick="document.getElementById('simulasi').scrollIntoView({behavior: 'smooth'})"
+                     class="reveal reveal-delay-300 group cursor-pointer rounded-3xl bg-gradient-to-br from-softsky-50 via-white to-sage-50 border border-softsky-200/80 p-6 shadow-soft hover:shadow-card hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center text-center">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-softsky-500 to-sage-500 text-white flex items-center justify-center shadow-md mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="arrow-up-right" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-slateink-800 leading-relaxed max-w-[200px]">
+                        Dari ide sederhana menjadi identitas digital yang dipercaya
+                    </p>
+                    <span class="mt-3 text-[11px] font-extrabold text-softsky-700 group-hover:underline">
+                        Mulai Konsultasi &rarr;
+                    </span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. TENTANG KAMI, VISI & MISI + MOBILE EXPERIENCE SHOWCASE
+         (Matching the Bottom Section of the Reference)
+    =========================================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-white relative overflow-hidden">
+        <div id="visi-misi" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Stacked Display Typography + Visi & 4 Misi Interactive List -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em] text-sage-700 bg-sage-50 border border-sage-200 px-3 py-1 rounded-md mb-4">
+                        TENTANG, VISI &amp; MISI
+                    </span>
+
+                    <!-- Bold Stacked Display Typography (Matching Reference Bottom-Left) -->
+                    <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-black uppercase leading-[1.06] tracking-tight text-slateink-900 mb-5">
+                        DIGITAL AGENCY
+                        <span class="text-gradient-agency block">
+                            UMKM GROWLOKA
+                        </span>
+                    </h2>
+
+                    <!-- Narasi Tentang & Visi -->
+                    <p class="text-sm text-slateink-600 leading-relaxed mb-4">
+                        <strong class="text-slateink-900">GrowLoca</strong> hadir membantu UMKM bertransformasi ke dunia digital melalui layanan terpadu yang fleksibel sesuai kebutuhan usaha Anda.
+                    </p>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-softsky-50 to-sage-50 border border-softsky-100 mb-6">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-softsky-700 mb-1">Visi GrowLoca</p>
+                        <p class="text-xs sm:text-sm font-semibold text-slateink-800 leading-relaxed">
+                            “Membantu UMKM dalam mengembangkan promosi melalui media digital agar usahanya lebih dikenal dan dapat berkembang lebih luas.”
+                        </p>
+                    </div>
+
+                    <!-- Interactive Numbered List of the 4 Misi Items -->
+                    <div class="space-y-3" id="misi-list">
+                        <div data-phone="0" class="misi-item cursor-pointer p-3.5 rounded-2xl bg-softsky-50/90 border border-softsky-300 flex items-start gap-3.5 transition-all">
+                            <span class="w-8 h-8 rounded-xl bg-softsky-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">01</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slateink-900">Pemanfaatan Media Sosial</h3>
+                                <p class="text-xs text-slateink-600 mt-0.5">Meningkatkan pemanfaatan media sosial sebagai sarana promosi.</p>
+                            </div>
+                        </div>
+
+                        <div data-phone="1" class="misi-item cursor-pointer p-3.5 rounded-2xl bg-white hover:bg-sage-50/60 border border-slate-200/80 flex items-start gap-3.5 transition-all">
+                            <span class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">02</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slateink-900">Penyediaan Landing Page</h3>
+                                <p class="text-xs text-slateink-600 mt-0.5">Menyediakan landing page sebagai media informasi dan promosi.</p>
+                            </div>
+                        </div>
+
+                        <div data-phone="2" class="misi-item cursor-pointer p-3.5 rounded-2xl bg-white hover:bg-softsky-50/60 border border-slate-200/80 flex items-start gap-3.5 transition-all">
+                            <span class="w-8 h-8 rounded-xl bg-softsky-100 text-softsky-700 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">03</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slateink-900">Desain &amp; Video Kreatif</h3>
+                                <p class="text-xs text-slateink-600 mt-0.5">Menghasilkan desain dan video promosi yang kreatif dan informatif.</p>
+                            </div>
+                        </div>
+
+                        <div data-phone="3" class="misi-item cursor-pointer p-3.5 rounded-2xl bg-white hover:bg-sage-50/60 border border-slate-200/80 flex items-start gap-3.5 transition-all">
+                            <span class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">04</span>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slateink-900">Perluasan Jangkauan Pasar</h3>
+                                <p class="text-xs text-slateink-600 mt-0.5">Memperluas jangkauan pemasaran UMKM melalui media digital.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: 4 Sleek Responsive Mobile Device Mockups Side-by-Side (Reference Style) -->
+                <div class="lg:col-span-7 reveal reveal-delay-100">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 items-center">
+                        
+                        <!-- Phone Mockup 1: Landing Page Preview -->
+                        <div data-phone-card="0" class="phone-mockup rounded-[1.75rem] bg-slateink-900 p-2 shadow-card border-2 border-softsky-400 transition-all duration-300">
+                            <div class="bg-white rounded-[1.35rem] overflow-hidden h-[310px] flex flex-col justify-between p-3">
+                                <div>
+                                    <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
+                                    <span class="text-[8px] font-extrabold text-softsky-600 uppercase">Landing Page</span>
+                                    <p class="text-[11px] font-extrabold text-slateink-900 leading-tight mt-1">
+                                        Bikin Usaha Makin Naik Kelas
+                                    </p>
+                                    <p class="text-[8px] text-slateink-500 mt-1 leading-normal">
+                                        Tampilan mobile-friendly &amp; cepat diakses pelanggan.
+                                    </p>
+                                    <div class="mt-2.5 flex gap-1">
+                                        <span class="px-2 py-1 rounded-full bg-slateink-900 text-white text-[8px] font-bold">Layanan</span>
+                                        <span class="px-2 py-1 rounded-full bg-softsky-50 text-softsky-700 text-[8px] font-bold">Info</span>
+                                    </div>
+                                </div>
+                                <div class="rounded-xl bg-gradient-to-br from-softsky-500 to-sage-500 p-2.5 text-white">
+                                    <p class="text-[9px] font-bold">Digitalisasi UMKM</p>
+                                    <p class="text-[8px] text-white/85">GrowLoca Agency</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Mockup 2: Social Media Feed Preview -->
+                        <div data-phone-card="1" class="phone-mockup rounded-[1.75rem] bg-slateink-900 p-2 shadow-card border-2 border-transparent transition-all duration-300 sm:translate-y-4">
+                            <div class="bg-softsky-50/70 rounded-[1.35rem] overflow-hidden h-[310px] flex flex-col justify-between p-3">
+                                <div>
+                                    <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
+                                    <p class="text-[11px] font-extrabold text-slateink-900">Media Sosial</p>
+                                    <p class="text-[8px] text-slateink-500 mb-2.5">@grow.loca • Strategi Feed</p>
+                                    <div class="space-y-2">
+                                        <div class="p-2 rounded-lg bg-white border border-softsky-100 shadow-2xs">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="w-4 h-4 rounded bg-softsky-100 text-softsky-600 flex items-center justify-center">
+                                                    <i data-lucide="calendar" class="w-2.5 h-2.5"></i>
+                                                </span>
+                                                <span class="text-[9px] font-bold text-slateink-800">Content Plan</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-white border border-sage-100 shadow-2xs">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="w-4 h-4 rounded bg-sage-100 text-sage-600 flex items-center justify-center">
+                                                    <i data-lucide="hash" class="w-2.5 h-2.5"></i>
+                                                </span>
+                                                <span class="text-[9px] font-bold text-slateink-800">Riset Hashtag</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-white border border-softsky-100 shadow-2xs">
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="w-4 h-4 rounded bg-softsky-100 text-softsky-600 flex items-center justify-center">
+                                                    <i data-lucide="pen-tool" class="w-2.5 h-2.5"></i>
+                                                </span>
+                                                <span class="text-[9px] font-bold text-slateink-800">Copywriting</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center py-1.5 rounded-lg bg-sage-600 text-white text-[9px] font-bold">
+                                    Kelola Rutin
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Mockup 3: Katalog & Konten Kreatif Preview -->
+                        <div data-phone-card="2" class="phone-mockup rounded-[1.75rem] bg-slateink-900 p-2 shadow-card border-2 border-transparent transition-all duration-300">
+                            <div class="bg-white rounded-[1.35rem] overflow-hidden h-[310px] flex flex-col justify-between p-3">
+                                <div>
+                                    <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
+                                    <p class="text-[11px] font-extrabold text-slateink-900">Konten Kreatif</p>
+                                    <p class="text-[8px] text-slateink-500 mb-2.5">Desain &amp; Video Promosi</p>
+                                    <div class="grid grid-cols-2 gap-1.5">
+                                        <div class="h-16 rounded-lg bg-gradient-to-br from-softsky-500 to-softsky-600 p-1.5 text-white flex flex-col justify-end">
+                                            <span class="text-[8px] font-bold">Poster</span>
+                                        </div>
+                                        <div class="h-16 rounded-lg bg-slateink-900 p-1.5 text-white flex flex-col justify-end">
+                                            <span class="text-[8px] font-bold">Reels</span>
+                                        </div>
+                                        <div class="h-16 rounded-lg bg-sage-100 p-1.5 text-sage-900 flex flex-col justify-end">
+                                            <span class="text-[8px] font-bold">Katalog</span>
+                                        </div>
+                                        <div class="h-16 rounded-lg bg-softsky-100 p-1.5 text-softsky-900 flex flex-col justify-end">
+                                            <span class="text-[8px] font-bold">Banner</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="text-center py-1.5 rounded-lg bg-softsky-600 text-white text-[9px] font-bold">
+                                    Lihat Karya
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phone Mockup 4: Konsultasi WhatsApp UMKM -->
+                        <div data-phone-card="3" class="phone-mockup rounded-[1.75rem] bg-slateink-900 p-2 shadow-card border-2 border-transparent transition-all duration-300 sm:translate-y-4">
+                            <div class="bg-sage-50/70 rounded-[1.35rem] overflow-hidden h-[310px] flex flex-col justify-between p-3">
+                                <div>
+                                    <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-3"></div>
+                                    <p class="text-[11px] font-extrabold text-slateink-900 leading-tight">
+                                        Siap Digitalisasi Usaha Anda?
+                                    </p>
+                                    <p class="text-[8px] text-slateink-500 mt-1 mb-3">
+                                        Konsultasi langsung dengan tim GrowLoca.
+                                    </p>
+                                    <div class="space-y-1.5">
+                                        <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[8px] text-slateink-500">
+                                            Nama UMKM Anda
+                                        </div>
+                                        <div class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-[8px] text-slateink-500">
+                                            Pilih Paket Layanan
+                                        </div>
+                                        <div class="px-2.5 py-2 rounded-lg bg-white border border-slate-200 text-[8px] text-slateink-500">
+                                            088973469020
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/6288973469020?text=Halo%20GrowLoca%2C%20saya%20ingin%20konsultasi%20digitalisasi%20UMKM."
+                                   target="_blank" rel="noopener noreferrer"
+                                   class="block text-center py-1.5 rounded-lg bg-slateink-900 text-white text-[9px] font-bold">
+                                    Kirim WhatsApp
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. INTERACTIVE SIMULASI PAKET UMKM & WHATSAPP BUILDER
+    =========================================== -->
+    <section id="simulasi" class="py-20 lg:py-24 bg-gradient-to-b from-softsky-50/60 via-white to-sage-50/50 border-t border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-block text-[11px] font-extrabold uppercase tracking-[0.16em] text-softsky-700 bg-softsky-100/70 px-3.5 py-1 rounded-full mb-3">
+                    Simulasi Paket Fleksibel
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slateink-900 tracking-tight mb-3">
+                    Rancang Paket Digitalisasi Usaha Anda
+                </h2>
+                <p class="text-sm sm:text-base text-slateink-600">
+                    Pilih layanan yang sesuai dengan kebutuhan bisnis UMKM Anda dan kirimkan ringkasannya langsung ke WhatsApp GrowLoca.
+                </p>
+            </div>
+
+            <div class="reveal rounded-3xl bg-white border border-slate-200/80 shadow-card p-6 sm:p-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Form Builder Left -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <label for="sim-business-name" class="block text-xs font-extrabold uppercase tracking-wider text-slateink-700 mb-2">
+                                1. Nama Usaha / Brand UMKM
+                            </label>
+                            <input type="text" id="sim-business-name" placeholder="Contoh: Kopi Senja Kawali / Keripik Gurih Ciamis"
+                                   class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-softsky-500 focus:ring-2 focus:ring-softsky-100 outline-none text-sm text-slateink-900 transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slateink-700 mb-3">
+                                2. Pilih Pilar Layanan GrowLoca
+                            </label>
+                            <div class="space-y-3">
+                                <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-softsky-100 bg-softsky-50/35 hover:bg-softsky-50/70 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Landing Page Website" data-estimate="750000" checked
+                                           class="sim-service-check mt-1 w-4 h-4 rounded text-softsky-600 focus:ring-softsky-500 border-slate-300">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-slateink-900 text-sm">Landing Page Website</span>
+                                            <span class="text-xs font-bold text-softsky-700 bg-white px-2.5 py-0.5 rounded-full border border-softsky-100">Mulai Rp 750rb</span>
+                                        </div>
+                                        <p class="text-xs text-slateink-500 mt-1">Website responsif, katalog produk, profil usaha &amp; integrasi tombol WhatsApp.</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-sage-100 bg-sage-50/35 hover:bg-sage-50/70 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Jasa Kelola Media Sosial" data-estimate="600000"
+                                           class="sim-service-check mt-1 w-4 h-4 rounded text-sage-600 focus:ring-sage-500 border-slate-300">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-slateink-900 text-sm">Jasa Kelola Media Sosial</span>
+                                            <span class="text-xs font-bold text-sage-700 bg-white px-2.5 py-0.5 rounded-full border border-sage-100">Mulai Rp 600rb/bln</span>
+                                        </div>
+                                        <p class="text-xs text-slateink-500 mt-1">Perencanaan konten rutin, copywriting caption, riset hashtag &amp; optimasi akun.</p>
+                                    </div>
+                                </label>
+
+                                <label class="flex items-start gap-3.5 p-4 rounded-2xl border border-softsky-100 bg-softsky-50/35 hover:bg-softsky-50/70 cursor-pointer transition-colors">
+                                    <input type="checkbox" value="Konten Kreatif (Desain & Video)" data-estimate="450000"
+                                           class="sim-service-check mt-1 w-4 h-4 rounded text-softsky-600 focus:ring-softsky-500 border-slate-300">
+                                    <div class="flex-1">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <span class="font-bold text-slateink-900 text-sm">Konten Kreatif (Desain &amp; Video)</span>
+                                            <span class="text-xs font-bold text-softsky-700 bg-white px-2.5 py-0.5 rounded-full border border-softsky-100">Mulai Rp 450rb</span>
+                                        </div>
+                                        <p class="text-xs text-slateink-500 mt-1">Desain poster promosi, feed/story, serta video kreatif Reels &amp; TikTok.</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold uppercase tracking-wider text-slateink-700 mb-2">
+                                3. Skala Kebutuhan Bisnis
+                            </label>
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <button type="button" data-scale="1" data-label="Starter UMKM"
+                                        class="sim-scale-btn py-2.5 px-3 rounded-xl border-2 border-slateink-900 bg-slateink-900 text-white font-bold text-xs transition-all">
+                                    Starter UMKM
+                                </button>
+                                <button type="button" data-scale="1.35" data-label="Growth Bisnis"
+                                        class="sim-scale-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slateink-600 font-bold text-xs hover:bg-softsky-50 transition-all">
+                                    Growth Bisnis
+                                </button>
+                                <button type="button" data-scale="1.75" data-label="Scale Up Pro"
+                                        class="sim-scale-btn py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slateink-600 font-bold text-xs hover:bg-softsky-50 transition-all">
+                                    Scale Up Pro
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary Card Right -->
+                    <div class="lg:col-span-5">
+                        <div class="h-full rounded-2xl bg-gradient-to-br from-softsky-50 via-white to-sage-50 border border-softsky-200/80 p-6 sm:p-7 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-softsky-700">Ringkasan Estimasi</span>
+                                    <span id="sim-scale-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-sage-700 border border-sage-200">
+                                        Starter UMKM
+                                    </span>
+                                </div>
+
+                                <div class="mb-5">
+                                    <p class="text-xs text-slateink-500 mb-1">Estimasi Investasi Mulai Dari:</p>
+                                    <p id="sim-total-price" class="text-3xl sm:text-4xl font-extrabold text-slateink-900 tracking-tight">
+                                        Rp 750.000
+                                    </p>
+                                    <p class="text-[11px] text-slateink-500 mt-1">*Fleksibel &amp; dapat disesuaikan dengan anggaran UMKM Anda.</p>
+                                </div>
+
+                                <div class="border-t border-slate-200/70 pt-4 mb-6">
+                                    <p class="text-xs font-bold text-slateink-700 mb-2.5">Layanan Terpilih:</p>
+                                    <ul id="sim-selected-list" class="space-y-2 text-xs sm:text-sm text-slateink-800">
+                                        <!-- Dynamic list -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <a id="sim-wa-link" href="https://wa.me/6288973469020" target="_blank" rel="noopener noreferrer"
+                               class="w-full py-3.5 px-5 rounded-full bg-slateink-900 hover:bg-sage-900 text-white font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <span>Kirim Ringkasan ke WhatsApp</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. CLEAN WHITE / SOFT-TINT FOOTER & CONTACT
+    =========================================== -->
+    <footer id="kontak" class="bg-white border-t border-slate-200/80 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-100">
+                
+                <!-- Brand & Tagline -->
+                <div class="lg:col-span-5">
+                    <a href="#beranda" class="inline-flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-softsky-50 to-sage-50 border border-softsky-200 flex items-center justify-center">
+                            <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="8" y="24" width="5" height="12" rx="2.5" fill="#0284c7" fill-opacity="0.45"/>
+                                <rect x="16" y="19" width="5" height="17" rx="2.5" fill="#38bdf8" fill-opacity="0.8"/>
+                                <rect x="24" y="14" width="5" height="22" rx="2.5" fill="#10b981" fill-opacity="0.9"/>
+                                <path d="M9 28C16 27 25 22 36 10" stroke="#0284c7" stroke-width="4.2" stroke-linecap="round"/>
+                                <path d="M29 9H37V17" stroke="#059669" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="text-xl font-extrabold tracking-tight">
+                                <span class="text-softsky-800">Grow</span><span class="text-sage-600">Loca</span>
+                            </span>
+                            <p class="text-[9px] font-bold tracking-[0.18em] text-slateink-500 uppercase">
+                                Digital Growth Agency
+                            </p>
+                        </div>
+                    </a>
+
+                    <p class="text-sm text-slateink-600 leading-relaxed max-w-md mb-6">
+                        Solusi Digitalisasi UMKM: Bikin Usaha Kamu Makin Naik Kelas! Penyedia layanan digital terpadu untuk membantu UMKM mengoptimalkan pemasaran digital secara menyeluruh.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="https://instagram.com/grow.loca" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-softsky-50 hover:bg-softsky-100 text-softsky-800 text-xs font-bold transition-colors">
+                            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                            <span>@grow.loca</span>
+                        </a>
+                        <a href="https://tiktok.com/@growloca" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-sage-50 hover:bg-sage-100 text-sage-800 text-xs font-bold transition-colors">
+                            <i data-lucide="music-2" class="w-3.5 h-3.5"></i>
+                            <span>@growloca</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigasi -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slateink-900 mb-4">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slateink-600">
+                        <li><a href="#beranda" class="hover:text-softsky-700 transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="hover:text-softsky-700 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#layanan" class="hover:text-softsky-700 transition-colors">Layanan &amp; Portofolio</a></li>
+                        <li><a href="#visi-misi" class="hover:text-softsky-700 transition-colors">Visi &amp; Misi</a></li>
+                        <li><a href="#simulasi" class="hover:text-softsky-700 transition-colors">Simulasi Paket</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak & Alamat Resmi -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-xs font-extrabold uppercase tracking-wider text-slateink-900 mb-4">Kontak &amp; Studio</h4>
+                    <ul class="space-y-3.5 text-sm text-slateink-600">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 shrink-0 mt-1"></i>
+                            <span>Kp. Hayawang RT 003 RW 013, Kel. Winduraja, Kec. Kawali, Ciamis</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="phone" class="w-4 h-4 text-softsky-600 shrink-0"></i>
+                            <a href="https://wa.me/6288973469020" target="_blank" rel="noopener noreferrer" class="font-bold text-slateink-900 hover:text-softsky-700 transition-colors">
+                                088973469020 (WhatsApp)
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="instagram" class="w-4 h-4 text-softsky-600 shrink-0"></i>
+                            <a href="https://instagram.com/grow.loca" target="_blank" rel="noopener noreferrer" class="hover:text-softsky-700 transition-colors">
+                                Instagram: @grow.loca
+                            </a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="video" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                            <a href="https://tiktok.com/@growloca" target="_blank" rel="noopener noreferrer" class="hover:text-sage-700 transition-colors">
+                                TikTok: @growloca
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateink-500">
+                <p>&copy; <span id="current-year"></span> GrowLoca — Digital Growth Agency. Hak Cipta Dilindungi.</p>
+                <p>Solusi Digitalisasi UMKM • Kawali, Ciamis</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         SERVICE DETAIL MODAL (INTERACTIVE POPUP)
+    =========================================== -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slateink-950/50 backdrop-blur-xs">
+        <div class="relative w-full max-w-lg rounded-3xl bg-white border border-softsky-100 p-6 sm:p-8 shadow-2xl transform transition-all">
+            <button type="button" id="close-modal-btn" aria-label="Tutup Detail"
+                    class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slateink-700 flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <span id="modal-badge" class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-softsky-700 bg-softsky-50 px-3 py-1 rounded-full mb-3">
+                Layanan GrowLoca
+            </span>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-slateink-900 mb-3">
+                Landing Page Website
+            </h3>
+            <p id="modal-desc" class="text-sm text-slateink-600 leading-relaxed mb-5">
+                Deskripsi layanan.
+            </p>
+
+            <div class="rounded-2xl bg-gradient-to-br from-softsky-50/70 to-sage-50/70 border border-softsky-100 p-4 mb-6">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-slateink-700 mb-3">Cakupan &amp; Keunggulan:</p>
+                <ul id="modal-features" class="space-y-2 text-xs sm:text-sm text-slateink-800">
+                    <!-- Dynamic items -->
+                </ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modal-wa-btn" href="https://wa.me/6288973469020" target="_blank" rel="noopener noreferrer"
+                   class="flex-1 py-3 px-5 rounded-full bg-slateink-900 hover:bg-sage-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors">
+                    <span>Konsultasi Layanan Ini</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <button type="button" id="modal-to-sim-btn"
+                        class="py-3 px-5 rounded-full bg-softsky-50 hover:bg-softsky-100 text-softsky-800 text-xs sm:text-sm font-bold transition-colors">
+                    Hitung Estimasi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         VANILLA JAVASCRIPT INTERACTIONS & ANIMATIONS
+    =========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Dynamic Footer Year
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 1. Navbar Glass Effect on Scroll
+            const navbar = document.getElementById('navbar');
+            const onScroll = () => {
+                if (window.scrollY > 20) {
+                    navbar.classList.add('nav-glass', 'py-3');
+                    navbar.classList.remove('py-4');
+                } else {
+                    navbar.classList.remove('nav-glass', 'py-3');
+                    navbar.classList.add('py-4');
+                }
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            // 2. Mobile Menu Drawer
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            const toggleMenu = () => {
+                const hidden = mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden', !hidden);
+                iconOpen.classList.toggle('hidden', hidden);
+                iconClose.classList.toggle('hidden', !hidden);
+            };
+            mobileBtn.addEventListener('click', toggleMenu);
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+                });
+            });
+
+            // 3. Staggered Scroll Reveal (IntersectionObserver)
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+            document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+            // 4. Subtle 3D Tilt Parallax on Hero Layered Glass Cards (Desktop)
+            const heroStage = document.getElementById('hero-3d-stage');
+            if (heroStage && window.matchMedia('(pointer: fine)').matches) {
+                heroStage.addEventListener('mousemove', (e) => {
+                    const rect = heroStage.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    heroStage.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+                });
+                heroStage.addEventListener('mouseleave', () => {
+                    heroStage.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                });
+            }
+
+            // 5. Interactive Service Detail Modal
+            const serviceData = {
+                website: {
+                    badge: 'Pilar 01 • Landing Page Website',
+                    title: 'Landing Page Website Profesional',
+                    desc: 'Menyediakan landing page sebagai media informasi dan promosi usaha Anda agar terlihat terpercaya, mudah ditemukan, dan siap menerima pesanan kapan saja.',
+                    features: [
+                        'Desain modern & responsif di semua ukuran layar HP maupun laptop',
+                        'Katalog produk/jasa rapi dengan tombol order langsung ke WhatsApp',
+                        'Struktur informasi usaha, testimoni & lokasi terintegrasi',
+                        'Performa akses ringan dengan harga ramah UMKM'
+                    ],
+                    wa: 'Halo GrowLoca, saya ingin konsultasi layanan Landing Page Website untuk usaha saya.'
+                },
+                sosmed: {
+                    badge: 'Pilar 02 • Jasa Kelola Media Sosial',
+                    title: 'Jasa Kelola Media Sosial Terarah',
+                    desc: 'Meningkatkan pemanfaatan media sosial sebagai sarana promosi aktif untuk membangun kedekatan dengan pelanggan dan memperluas jangkauan pasar.',
+                    features: [
+                        'Perencanaan jadwal & ide konten rutin (Instagram & TikTok)',
+                        'Optimasi tampilan profil, bio & highlight bisnis',
+                        'Penulisan caption persuasif dan riset hashtag relevan',
+                        'Strategi peningkatan interaksi & awareness merek UMKM'
+                    ],
+                    wa: 'Halo GrowLoca, saya tertarik dengan Jasa Kelola Media Sosial untuk bisnis saya.'
+                },
+                kreatif: {
+                    badge: 'Pilar 03 • Konten Kreatif',
+                    title: 'Konten Kreatif (Desain & Video Promosi)',
+                    desc: 'Menghasilkan desain grafis dan video promosi yang kreatif, informatif, serta fleksibel disesuaikan dengan kebutuhan kampanye bisnis Anda.',
+                    features: [
+                        'Desain poster promosi, feed Instagram, story & banner digital',
+                        'Produksi & editing video pendek kreatif (Reels / TikTok)',
+                        'Identitas visual serasi yang memperkuat karakter brand',
+                        'Penyesuaian konsep fleksibel mengikuti promo usaha Anda'
+                    ],
+                    wa: 'Halo GrowLoca, saya ingin konsultasi pembuatan Konten Kreatif (Desain & Video Promosi).'
+                }
+            };
+
+            const modal = document.getElementById('service-modal');
+            const modalBadge = document.getElementById('modal-badge');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalFeatures = document.getElementById('modal-features');
+            const modalWaBtn = document.getElementById('modal-wa-btn');
+
+            window.openServiceModal = (key) => {
+                const item = serviceData[key];
+                if (!item) return;
+
+                modalBadge.textContent = item.badge;
+                modalTitle.textContent = item.title;
+                modalDesc.textContent = item.desc;
+                modalFeatures.innerHTML = item.features.map(f => `
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600 shrink-0 mt-0.5"></i>
+                        <span>${f}</span>
+                    </li>
+                `).join('');
+                modalWaBtn.href = `https://wa.me/6288973469020?text=${encodeURIComponent(item.wa)}`;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
+            };
+
+            const closeModal = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            };
+
+            document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+            document.getElementById('modal-to-sim-btn').addEventListener('click', () => {
+                closeModal();
+                document.getElementById('simulasi').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // 6. Interactive Highlight Sync between 4 Misi Items & 4 Mobile Mockups
+            const misiItems = document.querySelectorAll('.misi-item');
+            const phoneMockups = document.querySelectorAll('.phone-mockup');
+
+            misiItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const idx = item.dataset.phone;
+                    misiItems.forEach(m => {
+                        m.classList.remove('bg-softsky-50/90', 'border-softsky-300');
+                        m.classList.add('bg-white', 'border-slate-200/80');
+                    });
+                    item.classList.remove('bg-white', 'border-slate-200/80');
+                    item.classList.add('bg-softsky-50/90', 'border-softsky-300');
+
+                    phoneMockups.forEach(phone => {
+                        if (phone.dataset.phoneCard === idx) {
+                            phone.classList.add('border-softsky-400', 'scale-[1.03]');
+                            phone.classList.remove('border-transparent');
+                        } else {
+                            phone.classList.remove('border-softsky-400', 'scale-[1.03]');
+                            phone.classList.add('border-transparent');
+                        }
+                    });
+                });
+            });
+
+            // 7. Interactive Package Estimator & WhatsApp Builder
+            const bizInput = document.getElementById('sim-business-name');
+            const checks = document.querySelectorAll('.sim-service-check');
+            const scaleBtns = document.querySelectorAll('.sim-scale-btn');
+            const totalEl = document.getElementById('sim-total-price');
+            const listEl = document.getElementById('sim-selected-list');
+            const badgeEl = document.getElementById('sim-scale-badge');
+            const waLink = document.getElementById('sim-wa-link');
+
+            let multiplier = 1;
+            let scaleLabel = 'Starter UMKM';
+
+            const formatIDR = (val) => 'Rp ' + Math.round(val).toLocaleString('id-ID');
+
+            const updateEstimator = () => {
+                let sum = 0;
+                const selected = [];
+                checks.forEach(chk => {
+                    if (chk.checked) {
+                        sum += parseInt(chk.dataset.estimate, 10);
+                        selected.push(chk.value);
+                    }
+                });
+
+                const finalPrice = sum * multiplier;
+                totalEl.textContent = selected.length ? formatIDR(finalPrice) : 'Rp 0';
+                badgeEl.textContent = scaleLabel;
+
+                listEl.innerHTML = selected.length
+                    ? selected.map(s => `
+                        <li class="flex items-center gap-2 font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+                            <span>${s}</span>
+                        </li>
+                    `).join('')
+                    : `<li class="text-xs italic text-slateink-500">Pilih minimal satu layanan di samping.</li>`;
+
+                const name = bizInput.value.trim() || 'Usaha UMKM Saya';
+                const servicesStr = selected.length ? selected.join(', ') : 'Konsultasi Umum';
+                const msg = `Halo GrowLoca! Saya ingin konsultasi paket digitalisasi untuk *${name}*.\n\n• Layanan: ${servicesStr}\n• Skala: ${scaleLabel}\n• Estimasi Awal: ${formatIDR(finalPrice)}\n\nMohon informasi detailnya.`;
+                waLink.href = `https://wa.me/6288973469020?text=${encodeURIComponent(msg)}`;
+            };
+
+            checks.forEach(c => c.addEventListener('change', updateEstimator));
+            bizInput.addEventListener('input', updateEstimator);
+
+            scaleBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    multiplier = parseFloat(btn.dataset.scale);
+                    scaleLabel = btn.dataset.label;
+
+                    scaleBtns.forEach(b => {
+                        b.classList.remove('border-2', 'border-slateink-900', 'bg-slateink-900', 'text-white');
+                        b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slateink-600');
+                    });
+                    btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slateink-600');
+                    btn.classList.add('border-2', 'border-slateink-900', 'bg-slateink-900', 'text-white');
+
+                    updateEstimator();
+                });
+            });
+
+            updateEstimator();
+        });
+    </script>
+</body>
+</html>
